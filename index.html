@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Section 3 daily</title>
+<title>GAMSAT daily</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -124,11 +124,65 @@ svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--s1:light-dark(#7b3fe4,#b48cff);--s1T:light-dark(#efe7fd,#2a1f45);--s2:light-dark(#0e7f86,#4fd1c5);--s2T:light-dark(#e1f4f5,#12322f)}
+.chip.s1{background:var(--s1T);color:var(--s1)}.chip.s2{background:var(--s2T);color:var(--s2)}
+.tile.s1{--c:var(--s1);--t:var(--s1T)}
+.ptable.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.modes button{flex:1 1 0;min-width:96px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px;min-height:52px;text-align:left;display:flex;flex-direction:column;line-height:1.2}
+.modes button b{font:700 15px "Space Grotesk",sans-serif}
+.modes button span{font-size:12px;color:var(--mute)}
+.modes button[aria-selected=true]{border-color:var(--ink);background:var(--panel)}
+.modes button.did b::after{content:" ✓";color:var(--good)}
+.stim.poem p{white-space:pre-line;font-family:Georgia,"Times New Roman",serif;font-size:16px}
+.fig{background:#fff;border-radius:12px;padding:8px;margin:10px 0 4px;border:1px solid var(--line)}
+.fig img{width:100%;height:auto;display:block}
+.figcap{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.quotes{display:grid;gap:10px;margin:6px 0 16px}
+.quotes blockquote{margin:0;padding:10px 14px;border-left:4px solid var(--s2);background:var(--panel);border-radius:0 12px 12px 0}
+.quotes blockquote p{margin:0}
+.quotes cite{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:4px}
+.eff{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.eff button{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;text-align:left;min-height:96px}
+.eff button:hover{border-color:var(--ink)}
+.eff b{display:block;font:700 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.eff span{font-size:14px;color:var(--mute)}
+.lens{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lens button{border:1.5px solid var(--line);background:none;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:600;font-size:14px}
+.lens button[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff}
+.timer{font:700 28px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.timer.over{color:var(--bad)}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.field{margin:0 0 12px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:4px}
+textarea{font:16px/1.55 Inter,system-ui,sans-serif;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:3px solid var(--s2);outline-offset:1px}
+.secbar{display:flex;gap:3px;margin:8px 0 4px;border-radius:8px;overflow:hidden}
+.secbar div{background:var(--s2T);color:var(--s2);font-size:11.5px;font-weight:600;padding:6px 6px;text-align:center;line-height:1.2}
+.wcount{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin:6px 0 12px}
+.wcount .t{flex:1;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.wcount .t i{display:block;height:100%;background:var(--s2);transition:width .3s}
+.checks{display:grid;gap:8px;margin:8px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--s2);flex:none}
+.wlog{display:grid;gap:6px;font-size:14px}
+.wlog button{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 10px;text-align:left;min-height:44px}
+.wlog button span{color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:16px;max-width:680px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog pre{white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;margin:10px 0}
+.we{margin-top:10px}
+.we summary{cursor:pointer;font-weight:600;min-height:32px}
+.we ol{margin:6px 0 0;padding-left:20px}
+.how{font-size:14px;color:var(--mute);margin:0 0 10px}
+.notes{margin:0 0 12px;padding-left:20px}.notes li{margin:7px 0}
+.tag{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><i>S3</i>Section 3 daily</div>
+  <div class="brand"><i id="brandI">S3</i>GAMSAT daily</div>
   <nav role="tablist" aria-label="Views">
     <button id="tab-today" role="tab" aria-selected="true" data-v="today">Today</button>
     <button id="tab-learn" role="tab" aria-selected="false" data-v="learn">Learn</button>
@@ -140,31 +194,30 @@ svg text{font:12px Inter,sans-serif;fill:var(--mute)}
 <main class="wrap">
 <section id="v-today">
   <div class="hero">
-    <div class="card" id="play"><p>Loading today's set…</p></div>
+    <div>
+      <div class="modes" role="tablist" aria-label="Section" id="modes"></div>
+      <div class="card" id="play"><p>Loading today's set…</p></div>
+    </div>
     <aside class="side">
       <h3>This week <span id="nmt"></span></h3>
       <div class="week" id="week"></div>
-      <h3>Your topic table <span>tiles fill as you get questions right</span></h3>
-      <div class="ptable" id="ptable"></div>
+      <div id="sidePanel"></div>
       <div class="cue" id="cueRow"><label for="cue">After I</label><input id="cue" value="finish Hack Chinese"><span>, I do today's set.</span></div>
     </aside>
   </div>
-  <div class="facts">
-    <div><b>75</b><span>questions in the real section</span></div>
-    <div><b>150 min</b><span>about 2 minutes a question</span></div>
-    <div><b>40 · 40 · 20</b><span>% biology · chemistry · physics</span></div>
-    <div><b>4</b><span>options per question, no calculator</span></div>
-  </div>
-  <p class="src">Exam format from ACER's <a href="https://gamsat.acer.org/files/GAMSAT_Information_booklet.pdf">GAMSAT Information Booklet</a> (2027 sittings). Biology and chemistry are pitched at first-year university, physics at Year 12. All questions here are original practice questions, not ACER's.</p>
+  <div class="facts" id="facts"></div>
+  <p class="src" id="src"></p>
 </section>
 
 <section id="v-learn" hidden>
   <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:6px">Learn</h2>
-  <p class="note" style="margin:0 0 16px">The key points behind every daily set. Each topic has a common trap and a quick example.</p>
+  <p class="note" style="margin:0 0 16px" id="learnNote"></p>
   <div class="tabs2" id="subjTabs">
     <button aria-pressed="true" data-s="bio">Biology</button>
     <button aria-pressed="false" data-s="chem">Chemistry</button>
     <button aria-pressed="false" data-s="phys">Physics</button>
+    <button aria-pressed="false" data-s="s1">Section 1</button>
+    <button aria-pressed="false" data-s="s2">Section 2</button>
   </div>
   <div class="topics" id="topicList"></div>
 </section>
@@ -175,54 +228,64 @@ svg text{font:12px Inter,sans-serif;fill:var(--mute)}
   <div class="grid2">
     <div class="card">
       <h3 style="font-size:18px;margin-bottom:4px">Habit calendar</h3>
-      <p class="note" style="margin:0 0 12px">Last 10 weeks. Full colour is a finished set; light is at least one question.</p>
+      <p class="note" style="margin:0 0 12px">Last 10 weeks, all sections together. Full colour is a finished set or piece of writing; light is at least one question.</p>
       <div class="cal" id="calHead"></div>
       <div class="cal" id="cal" style="margin-top:5px"></div>
       <p class="note" id="nmtNote" style="margin-top:12px"></p>
+      <h3 style="font-size:18px;margin:20px 0 4px">Writing</h3>
+      <div class="acc" id="wStats"></div>
+      <div class="wlog" id="wLog" style="margin-top:10px"></div>
     </div>
     <div class="card">
-      <h3 style="font-size:18px;margin-bottom:4px">Accuracy by subject</h3>
+      <h3 style="font-size:18px;margin-bottom:4px">Accuracy by area</h3>
       <div class="acc" id="accSubj"></div>
       <h3 style="font-size:18px;margin:18px 0 4px">Accuracy by topic</h3>
-      <p class="note" style="margin:0">Topics you haven't tried yet are left out.</p>
+      <p class="note" style="margin:0">Weakest first. Topics you haven't tried yet are left out.</p>
       <div class="acc" id="accTopic"></div>
     </div>
   </div>
   <div class="row"><button class="ghost" id="resetBtn">Reset all progress</button><span class="note" id="saveNote">Progress is saved in this browser on this device. Clearing your browser data clears it too.</span></div>
   <div class="card" id="resetBox" hidden style="margin-top:12px">
-    <p style="margin:0 0 10px">This clears your streak, history and review queue. It can't be undone.</p>
+    <p style="margin:0 0 10px">This clears your streak, history, writing log and review queue. It can't be undone.</p>
     <div class="row" style="margin:0"><button class="btn" id="resetYes">Clear everything</button><button class="ghost" id="resetNo">Keep it</button></div>
   </div>
 </section>
 </main>
+<dialog id="dlg"><div id="dlgBody"></div><div class="row"><button class="btn" id="dlgClose">Close</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-const KEY='gamsat-s3-v1';
+const KEY='gamsat-s3-v1',DRAFT='gamsat-s2-draft',WKEY='gamsat-w-';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SUBJ={bio:'Biology',chem:'Chemistry',phys:'Physics'};
-const SYM={Cm:'Cm',En:'En',Rs:'Rs',Dn:'Dn',Ge:'Ge',Sg:'Sg',Nv:'Nv',Ph:'Ph',Im:'Im',Ev:'Ev',At:'At',If:'If',Or:'Or',Ab:'Ab',Eq:'Eq',Rx:'Rx',Gs:'Gs',Mc:'Mc',Wv:'Wv',El:'El',Fl:'Fl',Nu:'Nu'};
+const SUBJ={bio:'Biology',chem:'Chemistry',phys:'Physics',s1:'Section 1'};
+const MODES={s3:{b:'Science',s:'Section 3',i:'S3'},s1:{b:'Reasoning',s:'Section 1',i:'S1'},s2:{b:'Writing',s:'Section 2',i:'S2'}};
 const IV=[0,1,3,7,16,35];
-let BANK=null,TOP={},UNIT={},Q={},state=null,view='today',screen=null,t0=0;
+let BANK=null,B1=null,TOP={},UNIT={},Q={},SETS=[],state=null,view='today',t0=0,tick=null,learnSub='bio';
 
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dnum=k=>{const [y,m,d]=k.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const kfrom=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
 const today=()=>dkey(new Date());
+const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
 
-function blank(){return{v:1,days:{},q:{},started:[],cue:'finish Hack Chinese',cueAt:0,sess:null,best:0,updated:0}}
+function blank(){return{v:1,days:{},q:{},started:[],cue:'finish Hack Chinese',cueAt:0,sess:null,s1s:null,mode:'s3',modeAt:0,w:[],s2used:[],best:0,updated:0}}
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(blank(),s)}catch(e){}return blank()}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const newer=(x,y)=>!x?y:!y?x:(y.date>x.date||(y.date===x.date&&y.i>x.i))?y:x;
 function merge(a,b){
+  a=Object.assign(blank(),a);b=Object.assign(blank(),b);
   const o=blank();
-  o.days={...a.days};for(const k in b.days){const x=o.days[k],y=b.days[k];o.days[k]=!x?y:{n:Math.max(x.n,y.n),c:Math.max(x.c,y.c),full:x.full||y.full}}
+  o.days={...a.days};for(const k in b.days){const x=o.days[k],y=b.days[k];o.days[k]=!x?y:{n:Math.max(x.n||0,y.n||0),c:Math.max(x.c||0,y.c||0),w:Math.max(x.w||0,y.w||0),full:x.full||y.full,m:{...(x.m||{}),...(y.m||{})}}}
   o.q={...a.q};for(const k in b.q){const x=o.q[k],y=b.q[k];if(!x||(y[2]+y[3])>(x[2]+x[3])||((y[2]+y[3])===(x[2]+x[3])&&(y[4]||0)>(x[4]||0)))o.q[k]=y}
   o.started=[...new Set([...a.started,...b.started])];
   const c=(b.cueAt||0)>(a.cueAt||0)?b:a;o.cue=c.cue;o.cueAt=c.cueAt||0;
-  const sa=a.sess,sb=b.sess;o.sess=!sa?sb:!sb?sa:(sb.date>sa.date||(sb.date===sa.date&&sb.i>sa.i))?sb:sa;
+  const m=(b.modeAt||0)>(a.modeAt||0)?b:a;o.mode=m.mode||'s3';o.modeAt=m.modeAt||0;
+  o.sess=newer(a.sess,b.sess);o.s1s=newer(a.s1s,b.s1s);
+  const wm={};[...a.w,...b.w].forEach(e=>{wm[e.id]=e});o.w=Object.values(wm).sort((x,y)=>x.ts-y.ts);
+  o.s2used=[...new Set([...a.s2used,...b.s2used])];
   o.best=Math.max(a.best||0,b.best||0);o.updated=Math.max(a.updated||0,b.updated||0);
   return o;
 }
@@ -230,54 +293,53 @@ function save(){
   state.updated=Date.now();saveLocal();
 }
 
-// streak: a single missed day doesn't break it; two in a row do
-function dayDone(k){const d=state.days[k];return d&&d.n>0}
+// streak: any section counts; one missed day doesn't break it, two in a row do
+function dayDone(k){const d=state.days[k];return !!d&&((d.n||0)>0||(d.w||0)>0)}
 function streak(){
   let n=dnum(today()),s=0,miss=0;
   if(!dayDone(kfrom(n)))n--;
-  for(;n>dnum(today())-4000;n--){
-    if(dayDone(kfrom(n))){s++;miss=0}else{miss++;if(miss>=2)break}
-  }
+  for(;n>dnum(today())-4000;n--){if(dayDone(kfrom(n))){s++;miss=0}else{miss++;if(miss>=2)break}}
   return s;
 }
 function missedYesterday(){const n=dnum(today());return !dayDone(today())&&!dayDone(kfrom(n-1))&&dayDone(kfrom(n-2))}
+function dayRec(){const tk=today();const d=state.days[tk]||{n:0,c:0,w:0,full:false,m:{}};d.m=d.m||{};state.days[tk]=d;return d}
+function didToday(m){const d=state.days[today()];return !!(d&&d.m&&d.m[m])}
 
-// seeded shuffle so options are in a fresh order each attempt
 function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function order(qid){const r=state.q[qid],att=r?r[2]+r[3]:0;let h=hash(qid+':'+att);const a=[0,1,2,3];for(let i=3;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 
 function topicStats(code){
-  const qs=BANK.units.filter(u=>u.t===code).flatMap(u=>u.qs);let tried=0,right=0,att=0,ok=0;
+  const qs=Object.values(UNIT).filter(u=>u.t===code).flatMap(u=>u.qs);let tried=0,right=0,att=0,ok=0;
   for(const q of qs){const r=state.q[q.id];if(r){tried++;if(r[0]>=2)right++;att+=r[2]+r[3];ok+=r[2]}}
   return{total:qs.length,tried,right,att,ok,m:qs.length?right/qs.length:0};
 }
+const cur=()=>state.mode==='s1'?state.s1s:state.sess;
+const setCur=v=>{if(state.mode==='s1')state.s1s=v;else state.sess=v};
+const rotUnits=m=>m==='s1'?B1.units:BANK.units.filter(u=>u.rot!==false);
 
 function buildSession(extra){
-  const tk=today(),tn=dnum(tk);
-  let unit=BANK.units.find(u=>!state.started.includes(u.id));
-  if(!unit){ // all started: weakest unit
-    unit=[...BANK.units].sort((a,b)=>score(a)-score(b))[0];
-  }
+  const m=state.mode,tk=today(),tn=dnum(tk),pool=rotUnits(m);
+  let unit=pool.find(u=>!state.started.includes(u.id));
+  if(!unit)unit=[...pool].sort((a,b)=>score(a)-score(b))[0];
   const items=[{k:'learn',t:unit.t,u:unit.id}];
   unit.qs.forEach(q=>items.push({k:'q',id:q.id}));
   if(!extra){
     const cap=unit.qs.length>=5?1:2;
-    const due=Object.entries(state.q).filter(([id,r])=>r[1]<=tn&&!id.startsWith(unit.id+'-')&&Q[id]).sort((a,b)=>a[1][1]-b[1][1]).slice(0,cap);
+    const due=Object.entries(state.q).filter(([id,r])=>r[1]<=tn&&Q[id]&&Q[id].sec===m&&Q[id].u!==unit.id).sort((a,b)=>a[1][1]-b[1][1]).slice(0,cap);
     due.forEach(([id])=>items.push({k:'q',id,rev:1}));
   }
   if(!state.started.includes(unit.id))state.started.push(unit.id);
-  state.sess={date:tk,i:0,items,res:{},extra:!!extra};
+  setCur({date:tk,i:0,items,res:{},extra:!!extra});
   save();
 }
 function score(u){let s=0;for(const q of u.qs){const r=state.q[q.id];s+=r?(r[0]>=2?1:0):0}return s/u.qs.length}
 
-function record(qid,correct,secs){
-  const tk=today(),tn=dnum(tk);
+function record(qid,correct){
+  const tn=dnum(today());
   const r=state.q[qid]||[0,tn,0,0,0];
   if(correct){r[0]=Math.min(5,(r[0]||0)+(r[2]+r[3]===0?2:1));r[2]++}else{r[0]=1;r[3]++}
-  r[1]=tn+IV[r[0]];r[4]=Date.now();
-  state.q[qid]=r;
-  const d=state.days[tk]||{n:0,c:0,full:false};d.n++;if(correct)d.c++;state.days[tk]=d;
+  r[1]=tn+IV[r[0]];r[4]=Date.now();state.q[qid]=r;
+  const d=dayRec();d.n=(d.n||0)+1;if(correct)d.c=(d.c||0)+1;d.m[Q[qid].sec]=1;
   state.best=Math.max(state.best||0,streak());
   save();
 }
@@ -285,13 +347,15 @@ function record(qid,correct,secs){
 // ---------- rendering ----------
 function chips(t){const tp=TOP[t];return `<span class="chip ${tp.s}">${esc(SUBJ[tp.s])}</span><span>${esc(tp.name)}</span>`}
 function progBar(){
-  const s=state.sess;return '<div class="prog" aria-hidden="true">'+s.items.map((it,i)=>{let c='';if(it.k==='q'&&s.res[it.id]!=null)c=s.res[it.id]?'ok':'no';else if(it.k==='learn'&&i<s.i)c='ok';if(i===s.i)c+=' now';return `<span class="${c}"></span>`}).join('')+'</div>'
+  const s=cur();return '<div class="prog" aria-hidden="true">'+s.items.map((it,i)=>{let c='';if(it.k==='q'&&s.res[it.id]!=null)c=s.res[it.id]?'ok':'no';else if(it.k==='learn'&&i<s.i)c='ok';if(i===s.i)c+=' now';return `<span class="${c}"></span>`}).join('')+'</div>'
 }
 function stimHTML(u,open){
   let h=u.p.map(p=>`<p>${esc(p)}</p>`).join('');
   if(u.table)h+=`<div class="scroll"><table><thead><tr>${u.table.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${u.table.r.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(u.fig)h+=`<div class="fig"><img src="${esc(u.fig)}" alt="Figure for ${esc(u.title)}" loading="lazy"></div>`;
   if(u.chart)h+=`<svg class="chart" data-u="${esc(u.id)}" role="img" aria-label="${esc(u.chart.y+' against '+u.chart.x)}" style="width:100%;height:220px;display:block;margin-top:8px"></svg>`;
-  return `<details class="stim" ${open?'open':''}><summary>${esc(u.title)}</summary>${h}</details>`;
+  if(!h)return '';
+  return `<details class="stim${u.poem?' poem':''}" ${open?'open':''}><summary>${esc(u.title)}</summary>${h}</details>`;
 }
 const COLS=['var(--acc)','var(--phys)','var(--bio)'];
 function drawCharts(root){
@@ -314,114 +378,300 @@ function drawCharts(root){
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
   });
 }
-const chartObs=new ResizeObserver(()=>drawCharts(document));
+const chartObs=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>drawCharts(document)):{observe(){}};
+
+function renderModes(){
+  $('modes').innerHTML=Object.entries(MODES).map(([k,v])=>`<button role="tab" data-m="${k}" aria-selected="${state.mode===k}" class="${didToday(k)?'did':''}"><b>${v.b}</b><span>${v.s}</span></button>`).join('');
+  $('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  $('brandI').textContent=MODES[state.mode].i;
+}
+function setMode(m){if(m===state.mode)return;stopTick();state.mode=m;state.modeAt=Date.now();save();renderToday()}
 
 function renderPlay(){
-  const el=$('play'),s=state.sess;
-  if(!s||s.date!==today()){buildSession(false);return renderPlay()}
+  stopTick();
+  if(state.mode==='s2')return renderWrite();
+  if(state.mode==='s1'&&!B1){$('play').innerHTML='<p>Section 1 content didn\'t load. Try reloading the page.</p>';return}
+  const el=$('play');let s=cur();
+  if(!s||s.date!==today()){buildSession(false);s=cur()}
   if(s.i>=s.items.length)return renderDone();
   const it=s.items[s.i];
   if(it.k==='learn'){
     const tp=TOP[it.t],u=UNIT[it.u],n=s.items.length-1;
     const warn=missedYesterday()?`<div class="trap" style="background:color-mix(in srgb,var(--acc) 12%,var(--bg))"><b>Never miss twice</b>Yesterday slipped by. One question today keeps your streak going.</div>`:'';
-    el.innerHTML=progBar()+`${warn}<div class="kick">${s.extra?'Bonus set':'Step 1 · Learn'} ${chips(it.t)}</div><h2>${esc(tp.name)}</h2><ul class="pts">${tp.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="trap"><b>Watch for</b>${esc(tp.trap)}</div>
-    <div class="row"><button class="btn acc" id="go">Start ${n} questions</button><button class="link" id="one">Short on time? Just one question</button></div>
+    const how=tp.how&&tp.how[0]?`<p class="how">How it's tested: ${esc(tp.how[0])}</p>`:'';
+    el.innerHTML=progBar()+`${warn}<div class="kick">${s.extra?'Extra set':'Step 1 · Learn'} ${chips(it.t)}</div><h2>${esc(tp.name)}</h2>${how}<ul class="pts">${tp.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="trap"><b>Watch for</b>${esc(tp.trap)}</div>
+    <div class="row"><button class="btn acc" id="go">Start ${n} question${n>1?'s':''}</button><button class="link" id="one">Short on time? Just one question</button><button class="link" id="notes">Full notes</button></div>
     <p class="note" style="margin-top:10px">Today: ${esc(u.title)}. Easy first, harder at the end${n>u.qs.length?', then '+(n-u.qs.length)+' review'+(n-u.qs.length>1?'s':''):''}.</p>`;
     $('go').onclick=()=>{s.i++;save();renderPlay();el.scrollIntoView({block:'start'})};
     $('one').onclick=()=>{s.items=s.items.slice(0,2);s.i=1;s.short=true;save();renderPlay()};
+    $('notes').onclick=()=>go('learn',it.t);
     return;
   }
   const q=Q[it.id],u=UNIT[q.u],ans=s.res[it.id];
-  const ord=s.ord&&s.ord[it.id]||order(it.id);s.ord=s.ord||{};s.ord[it.id]=ord;
-  const qn=s.items.slice(1).findIndex(x=>x===it)+1,tot=s.items.length-1;
+  s.ord=s.ord||{};const ord=s.ord[it.id]||order(it.id);s.ord[it.id]=ord;
+  const qn=s.items.slice(1).indexOf(it)+1,tot=s.items.length-1;
   const diff=['','Warm-up','Core','Stretch'][q.d];
-  el.innerHTML=progBar()+`<div class="kick">Question ${qn} of ${tot} · ${diff}${it.rev?' · Review':''} ${chips(u.t)}</div>${stimHTML(u,true)}<p class="qtext">${esc(q.q)}</p><div class="opts">${ord.map((oi,k)=>`<button class="opt" id="o${k}" data-oi="${oi}"><b>${'ABCD'[k]}</b><span>${esc(q.o[oi])}</span></button>`).join('')}</div><div id="fbBox"></div>`;
+  el.innerHTML=progBar()+`<div class="kick">Question ${qn} of ${tot} · ${diff}${it.rev?' · Review':''} ${chips(u.t)}</div>${stimHTML(u,true)}<p class="qtext">${esc(q.q)}</p><div class="opts">${ord.map((oi,k)=>`<button class="opt" data-oi="${oi}"><b>${'ABCD'[k]}</b><span>${esc(q.o[oi])}</span></button>`).join('')}</div><div id="fbBox"></div>`;
   drawCharts(el);el.querySelectorAll('svg.chart').forEach(x=>chartObs.observe(x));
   t0=Date.now();
   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(it.id,+b.dataset.oi));
   if(ans!=null)showFeedback(it.id,s.pick&&s.pick[it.id],null);
 }
 function answer(qid,oi){
-  const s=state.sess;if(s.res[qid]!=null)return;
+  const s=cur();if(s.res[qid]!=null)return;
   const ok=oi===0,secs=Math.round((Date.now()-t0)/1000);
   s.res[qid]=ok;s.pick=s.pick||{};s.pick[qid]=oi;
-  record(qid,ok,secs);
+  record(qid,ok);
   showFeedback(qid,oi,secs);
-  if(ok){renderTable();const t2=document.querySelector(`.tile[data-t="${Q[qid].t}"]`);t2&&t2.classList.add('pulse')}
-  $('streakN').textContent=streak();renderWeek();
+  if(ok){renderSide();const t2=document.querySelector(`.tile[data-t="${Q[qid].t}"]`);t2&&t2.classList.add('pulse')}
+  $('streakN').textContent=streak();renderWeek();renderModes();
 }
 function showFeedback(qid,oi,secs){
-  const q=Q[qid],ok=oi===0,s=state.sess;
+  const q=Q[qid],ok=oi===0,s=cur(),pace=q.sec==='s1'?97:120;
   document.querySelectorAll('#play .opt').forEach(b=>{b.disabled=true;const v=+b.dataset.oi;if(v===0)b.classList.add('right');else if(v===oi)b.classList.add('wrong')});
   const last=s.i>=s.items.length-1;
   const praise=['Nice.','Got it.','Correct.','Spot on.','Yes.'][hash(qid)%5];
-  $('fbBox').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><h3>${ok?praise:'Not quite.'}</h3><p>${esc(q.e)}</p>${secs!=null?`<small>${secs}s${secs<=120?' · within exam pace':' · exam pace is about 2 min'}${ok?'':' · this one comes back tomorrow'}</small>`:''}</div><div class="row"><button class="btn" id="next">${last?'Finish':'Next'}</button></div>`;
+  $('fbBox').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><h3>${ok?praise:'Not quite.'}</h3><p>${esc(q.e)}</p>${secs!=null?`<small>${secs}s${secs<=pace?' · within exam pace':' · exam pace is about '+(q.sec==='s1'?'1.6':'2')+' min'}${ok?'':' · this one comes back tomorrow'}</small>`:''}</div><div class="row"><button class="btn" id="next">${last?'Finish':'Next'}</button></div>`;
   $('next').onclick=()=>{s.i++;save();renderPlay();$('play').scrollIntoView({block:'start',behavior:'smooth'})};
   $('next').focus({preventScroll:true});
 }
-function renderDone(){
-  const s=state.sess,qs=s.items.filter(x=>x.k==='q'),right=qs.filter(x=>s.res[x.id]).length,st=streak();
+function weekMol(){
   const n=dnum(today()),wk=[];for(let i=6;i>=0;i--)wk.push(dayDone(kfrom(n-i)));
   const W=420,gap=W/7;let svg='';
   for(let i=0;i<6;i++)svg+=`<line x1="${gap/2+i*gap}" y1="55" x2="${gap/2+(i+1)*gap}" y2="55" stroke="${wk[i]&&wk[i+1]?'var(--acc)':'var(--line)'}" stroke-width="${wk[i]&&wk[i+1]?4:2}"/>`;
   wk.forEach((d,i)=>{svg+=`<circle cx="${gap/2+i*gap}" cy="55" r="${i===6?20:15}" fill="${d?'var(--acc)':'var(--bg)'}" stroke="${d?'var(--acc)':'var(--line)'}" stroke-width="2"><animate attributeName="r" from="0" to="${i===6?20:15}" dur=".5s" begin="${i*0.06}s" fill="freeze"/></circle>`});
+  const st=streak();
   const mile={3:'Three days. The habit is forming.',7:'A full week. Each set is a vote for the doctor you are becoming.',14:'Two weeks straight.',30:'Thirty days. This is who you are now.'}[st];
-  $('play').innerHTML=progBar()+`<div class="done"><div class="kick" style="justify-content:center">${s.extra?'Bonus set done':'Done for today'}</div><h2>${right} of ${qs.length} right</h2>
-  <svg class="mol" viewBox="0 0 ${W} 110" role="img" aria-label="Your last seven days, linked like a molecule">${svg}</svg>
-  <p style="margin:0">${st} day streak${mile?' · '+esc(mile):''}</p>
+  return `<svg class="mol" viewBox="0 0 ${W} 110" role="img" aria-label="Your last seven days, linked like a molecule">${svg}</svg><p style="margin:0">${st} day streak${mile?' · '+esc(mile):''}</p>`;
+}
+function otherModes(){
+  const o=Object.keys(MODES).filter(m=>m!==state.mode&&!didToday(m));
+  if(!o.length)return '';
+  const lab={s3:'Try a science set',s1:'Try a Section 1 unit',s2:'Do a 5-minute writing plan'};
+  return o.map(m=>`<button class="ghost" data-other="${m}">${lab[m]}</button>`).join('');
+}
+function bindOther(){document.querySelectorAll('[data-other]').forEach(b=>b.onclick=()=>setMode(b.dataset.other))}
+function renderDone(){
+  const s=cur(),qs=s.items.filter(x=>x.k==='q'),right=qs.filter(x=>s.res[x.id]).length;
+  $('play').innerHTML=progBar()+`<div class="done"><div class="kick" style="justify-content:center">${s.extra?'Extra set done':'Done for today'}</div><h2>${right} of ${qs.length} right</h2>
+  ${weekMol()}
   <p class="note">${right<qs.length?'The ones you missed come back tomorrow, so nothing piles up. ':''}Tomorrow's set will be waiting.</p>
-  <div class="row" style="justify-content:center"><button class="ghost" id="more">Do a bonus set</button><button class="link" id="seeStats">See stats</button></div></div>`;
+  <div class="row" style="justify-content:center">${otherModes()}<button class="ghost" id="more">Another set</button><button class="link" id="seeStats">See stats</button></div></div>`;
   $('more').onclick=()=>{buildSession(true);renderPlay()};
-  $('seeStats').onclick=()=>go('stats');
-  if(!s.full&&!s.extra&&!s.short){s.full=true;const d=state.days[today()];if(d){d.full=true;save()}}
+  $('seeStats').onclick=()=>go('stats');bindOther();
+  if(!s.full&&!s.extra&&!s.short){s.full=true;const d=dayRec();d.full=true;d.m[state.mode]=1;save();renderModes();renderWeek()}
 }
-function renderTable(){
-  $('ptable').innerHTML=BANK.topics.map(t=>{const st=topicStats(t.code),pc=Math.round(st.m*100);return `<button class="tile ${t.s}" data-t="${t.code}" style="--f:${pc}%" aria-label="${esc(t.name)}, ${pc}% mastered"><span class="pc">${st.tried?pc+'%':''}</span><span class="sy">${SYM[t.code]}</span><span class="nm">${esc(t.name)}</span></button>`}).join('');
-  $('ptable').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{go('learn',b.dataset.t)});
+
+// ---------- Section 2 writing ----------
+const LENS={s:{w:300,min:15,lab:'Short'},m:{w:500,min:30,lab:'Exam length'},l:{w:650,min:30,lab:'Long'}};
+const SECS=[['Opening',.15],['Point 1',.25],['Point 2',.25],['Point 3 or other view',.25],['Close',.10]];
+const PLAN5=[['angle','Your angle','One sentence: what you think the theme is really about, and where you stand.'],['p1','Point 1','A reason or idea, in a few words.'],['p2','Point 2','A second idea that moves the first one further.'],['ex','One specific example','History, science, a book, the news, or your own life.']];
+const PLAN10=[['thesis','Thesis','Your position in one sentence.'],['hook','Opening','How you would start: a scene, a question, a sharp claim.'],['p1','Body 1','Point and example.'],['p2','Body 2','Point and example.'],['p3','Body 3','Point and example.'],['counter','Other view','The best objection, and your reply.'],['close','Closing line','Where you want the reader to end up.']];
+const CHECKS=['My angle responds to the theme, not just one quote.','I could state my position in one sentence.','My points have specific examples, not general ones.','I dealt with another view rather than ignoring it.','Each paragraph does one job, and the order builds.','I reread my opening and fixed anything unclear.'];
+const TIPS=['Before planning, write the theme in three words. Then check your angle answers that, not a single quote.','Try finishing the sentence "I think..." before you write anything else.','Swap one general example ("people today") for a named one: a person, an event, an experiment.','Add one sentence that starts "Some would argue..." and answer it.','Give each paragraph a first sentence that says what it is for.','Spend the last two minutes rereading your first paragraph. Markers read it first.'];
+function getDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT));if(d&&d.date===today())return d}catch(e){}return null}
+function putDraft(d){try{localStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
+function clearDraft(){try{localStorage.removeItem(DRAFT)}catch(e){}}
+function todaysSet(skip){
+  let unused=SETS.filter(x=>!state.s2used.includes(x.id));
+  if(!unused.length){state.s2used=[];unused=SETS.slice()}
+  if(skip){const i=unused.findIndex(x=>x.id===skip);return unused[(i+1)%unused.length]}
+  return unused[0];
 }
+function quotesHTML(set){return `<div class="quotes">${set.q.map(x=>`<blockquote><p>${esc(x.t)}</p><cite>${esc(x.by)}</cite></blockquote>`).join('')}</div>`}
+function stopTick(){if(tick){clearInterval(tick);tick=null}}
+function renderWrite(){
+  const el=$('play');if(!B1){el.innerHTML='<p>Section 2 content didn\'t load. Try reloading the page.</p>';return}
+  let d=getDraft();
+  if(d&&d.stage==='write')return writeScreen(d);
+  if(d&&d.stage==='review')return reviewScreen(d);
+  if(d&&d.stage==='done')return writeDone(d);
+  const set=SETS.find(x=>x.id===(d&&d.set))||todaysSet();
+  d={date:today(),stage:'pick',set:set.id,len:(d&&d.len)||'m'};putDraft(d);
+  const warn=missedYesterday()?`<div class="trap" style="background:color-mix(in srgb,var(--acc) 12%,var(--bg))"><b>Never miss twice</b>A 5-minute plan today keeps your streak going.</div>`:'';
+  const tl=set.task==='A'?'Task A style · socio-cultural':'Task B style · personal and social';
+  el.innerHTML=`${warn}<div class="kick"><span class="chip s2">Section 2</span><span>${tl}</span></div><h2>${esc(set.theme)}</h2><p class="note" style="margin:0 0 8px">Read all four. Look for what they share and where they disagree.</p>${quotesHTML(set)}
+  <h3 style="font-size:17px;margin:0 0 8px">How much do you feel up to today?</h3>
+  <div class="eff">
+    <button data-e="p5"><b>5-minute plan</b><span>An angle, two points and one example.</span></button>
+    <button data-e="p10"><b>10-minute plan</b><span>Thesis, opening, three points, the other view and a closing line.</span></button>
+    <button data-e="full"><b>Full piece</b><span>Timed writing with a word target for each section.</span></button>
+  </div>
+  <div class="lens" id="lens" aria-label="Length for a full piece">${Object.entries(LENS).map(([k,v])=>`<button data-l="${k}" aria-pressed="${d.len===k}">${v.lab}: ${v.w} words, ${v.min} min</button>`).join('')}</div>
+  <div class="row"><button class="link" id="another">Different quotes</button></div>`;
+  el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{d.len=b.dataset.l;putDraft(d);el.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{d.mode=b.dataset.e;d.stage='write';d.start=Date.now();d.f={};d.text='';putDraft(d);writeScreen(d);el.scrollIntoView({block:'start'})});
+  $('another').onclick=()=>{d.set=todaysSet(set.id).id;putDraft(d);renderWrite()};
+}
+function limitMin(d){return d.mode==='p5'?5:d.mode==='p10'?10:LENS[d.len].min}
+function writeScreen(d){
+  const el=$('play'),set=SETS.find(x=>x.id===d.set),L=LENS[d.len];
+  const title=d.mode==='p5'?'5-minute plan':d.mode==='p10'?'10-minute plan':`Full piece · ${L.w} words`;
+  let body='';
+  if(d.mode==='full'){
+    body=`<div class="secbar" aria-label="Suggested section lengths">${SECS.map(([n,f])=>`<div style="flex:${f}">${esc(n)}<br>~${Math.round(L.w*f/5)*5}</div>`).join('')}</div>
+    <textarea id="txt" rows="16" aria-label="Your response" placeholder="Start with your opening. Leave a blank line between paragraphs.">${esc(d.text||'')}</textarea>
+    <div class="wcount"><span id="wc">0 words</span><span class="t"><i id="wbar" style="width:0"></i></span><span>target ${L.w}</span></div>`;
+  }else{
+    const F=d.mode==='p5'?PLAN5:PLAN10;
+    body=F.map(([k,l,h])=>`<div class="field"><label for="f-${k}">${esc(l)}</label><small>${esc(h)}</small><textarea id="f-${k}" data-k="${k}" rows="2">${esc((d.f&&d.f[k])||'')}</textarea></div>`).join('');
+  }
+  el.innerHTML=`<div class="wtop"><div class="kick" style="margin:0"><span class="chip s2">Section 2</span><span>${esc(title)}</span></div><div class="timer" id="timer" aria-live="off"></div></div>
+  <details class="stim"><summary>Quotes: ${esc(set.theme)}</summary>${quotesHTML(set)}</details>${body}
+  <div class="row"><button class="btn acc" id="fin">I'm done</button><button class="link" id="back">Change effort level</button></div>
+  <p class="note">The timer is a guide. Nothing stops when it runs out.</p>`;
+  const lim=limitMin(d)*60;
+  const upd=()=>{const t=Math.round((Date.now()-d.start)/1000),left=lim-t,tm=$('timer');if(!tm)return stopTick();const a=Math.abs(left);tm.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+pad(a%60);tm.classList.toggle('over',left<0)};
+  upd();stopTick();tick=setInterval(upd,1000);
+  let sv=null;const later=()=>{clearTimeout(sv);sv=setTimeout(()=>putDraft(d),400)};
+  if(d.mode==='full'){const tx=$('txt'),wu=()=>{const n=words(tx.value);$('wc').textContent=n+' word'+(n===1?'':'s');$('wbar').style.width=Math.min(100,n/L.w*100)+'%'};wu();tx.oninput=()=>{d.text=tx.value;wu();later()};tx.focus({preventScroll:true})}
+  else el.querySelectorAll('textarea[data-k]').forEach(t=>t.oninput=()=>{d.f[t.dataset.k]=t.value;later()});
+  $('fin').onclick=()=>{stopTick();d.secs=Math.round((Date.now()-d.start)/1000);d.stage='review';putDraft(d);reviewScreen(d)};
+  $('back').onclick=()=>{stopTick();d.stage='pick';putDraft(d);renderWrite()};
+}
+function draftText(d){
+  if(d.mode==='full')return d.text||'';
+  const F=d.mode==='p5'?PLAN5:PLAN10;
+  return F.map(([k,l])=>l+': '+((d.f&&d.f[k])||'').trim()).join('\n\n');
+}
+function reviewScreen(d){
+  const n=d.mode==='full'?6:4,el=$('play');d.checks=d.checks||[];
+  el.innerHTML=`<div class="kick"><span class="chip s2">Section 2</span><span>Quick self-review</span></div><h2>How did it go?</h2>
+  <p class="note" style="margin:0 0 6px">Tick what's true. ACER marks Section 2 on thought and content, and on organisation and expression; these checks follow those two.</p>
+  <div class="checks">${CHECKS.slice(0,n).map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${d.checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+  <div class="row"><button class="btn acc" id="save">Save and finish</button><button class="link" id="edit">Back to writing</button></div>`;
+  el.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{d.checks[+c.dataset.i]=c.checked;putDraft(d)});
+  $('edit').onclick=()=>{d.stage='write';d.start=Date.now()-(d.secs||0)*1000;putDraft(d);writeScreen(d)};
+  $('save').onclick=()=>finishWrite(d);
+}
+function finishWrite(d){
+  const id=Date.now().toString(36),text=draftText(d),n=d.mode==='full'?6:4;
+  const e={id,date:today(),set:d.set,mode:d.mode,len:d.mode==='full'?d.len:null,words:words(d.mode==='full'?d.text:Object.values(d.f||{}).join(' ')),secs:d.secs||0,checks:(d.checks||[]).slice(0,n).filter(Boolean).length,of:n,ts:Date.now()};
+  state.w.push(e);
+  if(!state.s2used.includes(d.set))state.s2used.push(d.set);
+  const day=dayRec();day.w=(day.w||0)+1;day.full=true;day.m.s2=1;
+  state.best=Math.max(state.best||0,streak());
+  try{localStorage.setItem(WKEY+id,text)}catch(x){}
+  save();
+  d.stage='done';d.entry=id;putDraft(d);
+  $('streakN').textContent=streak();renderWeek();renderModes();renderSide();
+  writeDone(d);
+}
+function writeDone(d){
+  const e=state.w.find(x=>x.id===d.entry)||state.w[state.w.length-1];if(!e){clearDraft();return renderWrite()}
+  const miss=[];for(let i=0;i<e.of;i++)if(!(d.checks||[])[i])miss.push(i);
+  const kind=e.mode==='p5'?'5-minute plan':e.mode==='p10'?'10-minute plan':'full piece';
+  const tip=miss.length?`<div class="trap" style="text-align:left"><b>Next time</b>${esc(TIPS[miss[0]])}</div>`:'';
+  const extra=e.mode==='full'?`${e.words} words in ${Math.max(1,Math.round(e.secs/60))} min.`:`Plan saved with ${e.words} words of notes.`;
+  $('play').innerHTML=`<div class="done"><div class="kick" style="justify-content:center">Done for today</div><h2>${esc(kind[0].toUpperCase()+kind.slice(1))} done</h2>${weekMol()}<p class="note">${extra} ${e.checks} of ${e.of} checks ticked.</p>${tip}
+  <div class="row" style="justify-content:center">${otherModes()}<button class="ghost" id="again">Write another</button><button class="link" id="seeStats">See stats</button></div></div>`;
+  $('again').onclick=()=>{clearDraft();renderWrite()};
+  $('seeStats').onclick=()=>go('stats');bindOther();
+}
+
+// ---------- side panel, learn, stats ----------
+function renderSide(){
+  const el=$('sidePanel');
+  if(state.mode==='s2'){
+    const ws=state.w.slice(-5).reverse();
+    el.innerHTML=`<h3>Your writing <span>${state.w.length} saved</span></h3>${ws.length?`<div class="wlog">${ws.map(wBtn).join('')}</div>`:'<p class="note">Your plans and pieces will show here.</p>'}<p class="note" style="margin-top:10px">Two tasks of 30 minutes in the exam. A 5-minute plan on a busy day still counts.</p>`;
+    bindW(el);return;
+  }
+  const list=state.mode==='s1'?(B1?B1.topics:[]):BANK.topics;
+  el.innerHTML=`<h3>${state.mode==='s1'?'Your skills':'Your topic table'} <span>tiles fill as you get questions right</span></h3><div class="ptable ${state.mode==='s1'?'four':''}">`+list.map(t=>{const st=topicStats(t.code),pc=Math.round(st.m*100);return `<button class="tile ${t.s}" data-t="${t.code}" style="--f:${pc}%" aria-label="${esc(t.name)}, ${pc}% mastered"><span class="pc">${st.tried?pc+'%':''}</span><span class="sy">${t.code}</span><span class="nm">${esc(t.name)}</span></button>`}).join('')+'</div>';
+  el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>go('learn',b.dataset.t));
+}
+const MODEN={p5:'5-min plan',p10:'10-min plan',full:'Full piece'};
+function wBtn(e){const set=SETS.find(x=>x.id===e.set);return `<button data-w="${esc(e.id)}"><b>${esc(set?set.theme:'Writing')}</b><span>${esc(MODEN[e.mode])} · ${e.date.slice(5)}${e.mode==='full'?' · '+e.words+' words':''}</span></button>`}
+function bindW(root){root.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>showW(b.dataset.w))}
+async function showW(id){
+  const e=state.w.find(x=>x.id===id);if(!e)return;const set=SETS.find(x=>x.id===e.set);
+  let text=null;try{text=localStorage.getItem(WKEY+id)}catch(x){}
+  $('dlgBody').innerHTML=`<div class="kick"><span class="chip s2">Section 2</span><span>${esc(MODEN[e.mode])} · ${esc(e.date)}</span></div><h2 style="font-size:24px">${esc(set?set.theme:'')}</h2><pre id="wtext">${text!=null?esc(text):'Loading…'}</pre>`;
+  const dl=$('dlg');if(dl.showModal)dl.showModal();else dl.setAttribute('open','');
+  if(text==null){
+    $('wtext').textContent='This text was saved in another browser and isn\'t available here.'
+  }
+}
+
 function renderWeek(){
   const n=dnum(today()),days=['S','M','T','W','T','F','S'];let h='';
-  for(let i=6;i>=0;i--){const k=kfrom(n-i),d=state.days[k],dt=new Date(Date.UTC(...k.split('-').map((v,j)=>j===1?v-1:+v)));h+=`<div><i class="${d&&d.full?'done':d&&d.n?'part':''} ${i===0?'today':''}"></i>${days[dt.getUTCDay()]}</div>`}
+  for(let i=6;i>=0;i--){const k=kfrom(n-i),d=state.days[k],dt=new Date(Date.UTC(...k.split('-').map((v,j)=>j===1?v-1:+v)));h+=`<div><i class="${d&&d.full?'done':dayDone(k)?'part':''} ${i===0?'today':''}"></i>${days[dt.getUTCDay()]}</div>`}
   $('week').innerHTML=h;
   $('nmt').textContent=missedYesterday()?'never miss twice':(streak()?'keep the chain going':'');
 }
+function renderFacts(){
+  const F={
+    s3:[['75','questions in the real section'],['150 min','about 2 minutes a question'],['40 · 40 · 20','% biology · chemistry · physics'],['4','options per question, no calculator']],
+    s1:[['62','questions in the real section'],['100 min','about 1.6 minutes a question'],['4','options per question'],['4 kinds','of text: personal, imaginative, expository, argumentative']],
+    s2:[['2','writing tasks'],['30 min','for each task'],['65 min','in total for the section'],['4','statements on a common theme per task']]}[state.mode];
+  $('facts').innerHTML=F.map(([b,s])=>`<div><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const tail={s3:'Biology and chemistry are pitched at first-year university, physics at Year 12. Questions are original practice questions plus the ones from your study booklet, not ACER\'s.',s1:'Some units present ideas in visual or tabular form. Every passage and poem here was written for this practice, not taken from ACER.',s2:'Task A deals with socio-cultural issues, Task B with more personal and social ones. Quotes marked as written for this practice are original; the rest are public domain.'}[state.mode];
+  $('src').innerHTML=`Exam format from ACER's <a href="https://gamsat.acer.org/files/GAMSAT_Information_booklet.pdf">GAMSAT Information Booklet</a> (2027 sittings). ${esc(tail)}`;
+}
 function renderLearn(sub,focus){
+  learnSub=sub;
   document.querySelectorAll('#subjTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sub));
-  $('topicList').innerHTML=BANK.topics.filter(t=>t.s===sub).map(t=>{const st=topicStats(t.code),us=BANK.units.filter(u=>u.t===t.code);return `<article class="topic" id="topic-${t.code}"><h3><span class="chip ${t.s}">${SYM[t.code]}</span>${esc(t.name)}</h3><ul class="pts">${t.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="trap"><b>Watch for</b>${esc(t.trap)}</div><p style="margin:8px 0 0"><b>Example.</b> ${esc(t.ex)}</p><div class="row">${us.map(u=>`<button class="ghost" data-pu="${u.id}">Practise: ${esc(u.title)}</button>`).join('')}<span class="note">${st.tried?Math.round(st.m*100)+'% mastered':'not started'}</span></div></article>`}).join('');
+  $('learnNote').textContent=sub==='s2'?'How Section 2 works, and how to use the three effort levels.':sub==='s1'?'The eight reading skills behind every Section 1 unit, with the trap each one sets.':'Key points from your study booklet, with its figures and worked examples. Each topic links to practice.';
+  if(sub==='s2'){$('topicList').innerHTML=s2Guide();return}
+  const list=sub==='s1'?(B1?B1.topics:[]):BANK.topics.filter(t=>t.s===sub);
+  $('topicList').innerHTML=list.map(t=>{
+    const st=topicStats(t.code),us=Object.values(UNIT).filter(u=>u.t===t.code);
+    const pts=(t.notes&&t.notes.length?t.notes:t.pts);
+    const figs=(t.figs||[]).map(f=>`<div class="fig"><img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy"></div><p class="figcap">${esc(f.cap)}</p>`).join('');
+    const we=(t.we||[]).map(w=>`<details class="we"><summary>${esc(w.title)}</summary><p style="margin:6px 0 0">${esc(w.question)}</p><ol>${w.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`).join('');
+    const traps=(t.btrap&&t.btrap.length?t.btrap:[t.trap]).map(x=>`<div class="trap"><b>Watch for</b>${esc(x)}</div>`).join('');
+    const how=t.how&&t.how.length?`<p class="how">How it's tested: ${esc(t.how.join(' '))}</p>`:'';
+    return `<article class="topic" id="topic-${t.code}"><h3><span class="chip ${t.s}">${t.code}</span>${esc(t.name)}</h3>${how}<ul class="notes">${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${figs}${traps}<p style="margin:8px 0 0"><b>Example.</b> ${esc(t.ex)}</p>${we}<div class="row">${us.map(u=>`<button class="ghost" data-pu="${esc(u.id)}">${u.rot===false?'Quick check ('+u.qs.length+')':'Practise: '+esc(u.title)}</button>`).join('')}<span class="note">${st.tried?Math.round(st.m*100)+'% mastered':'not started'}</span></div></article>`}).join('');
   $('topicList').querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>practise(b.dataset.pu));
   if(focus){const e=$('topic-'+focus);e&&e.scrollIntoView({block:'start'})}
 }
+function s2Guide(){
+  const card=(h,body)=>`<article class="topic"><h3><span class="chip s2">S2</span>${esc(h)}</h3>${body}</article>`;
+  const ul=a=>`<ul class="notes">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  return card('How the section works',ul(['Two writing tasks of 30 minutes each, 65 minutes for the section (ACER).','Each task gives four statements on a common theme. You respond to the theme, not to every quote.','Task A deals with socio-cultural issues. Task B deals with more personal and social issues.','ACER marks on thought and content (the quality of your ideas and how you develop them) and on organisation and expression (structure, clarity and control of language). Each piece is scored independently three times.']))
+  +card('A 5-minute plan',ul(['Read all four statements. Write the theme in three words.','Decide what you actually think. Agreeing, disagreeing and "it depends on..." are all fine; sitting on the fence is not.','Pick two points that build on each other rather than two versions of the same point.','Attach one specific example: a person, an event, an experiment, a book, or your own experience.'])+`<div class="trap"><b>Watch for</b>Summarising the quotes back to the marker. They know what they say; they want to see what you do with them.</div>`)
+  +card('Using the three effort levels',ul(['5-minute plan: for busy days. It still counts for your streak and trains the hardest part, deciding what to say.','10-minute plan: a full skeleton. Useful practice for the exam, where planning time comes out of your 30 minutes.','Full piece: choose 300, 500 or 650 words. The bar shows roughly how much to give the opening, each point and the close. These are practice targets, not ACER rules.']))
+  +card('Shapes that work',ul(['Task A often suits an argument: a clear thesis, two or three points with evidence, a fair hearing for the other side, and a conclusion that goes a step further than the opening.','Task B often suits a reflective piece: a moment or story, what it showed you, and where you have landed. A narrative can work if it clearly answers the theme.','Strong examples are specific and varied. Mix the historical, the scientific and the personal.']))
+  +card('Self-review checklist',ul(CHECKS));
+}
 function practise(uid){
-  const u=UNIT[uid];
-  state.sess={date:today(),i:0,items:[{k:'learn',t:u.t,u:u.id},...u.qs.map(q=>({k:'q',id:q.id}))],res:{},extra:true};
-  if(!state.started.includes(uid))state.started.push(uid);
+  const u=UNIT[uid];stopTick();
+  state.mode=u.sec;state.modeAt=Date.now();
+  setCur({date:today(),i:0,items:[{k:'learn',t:u.t,u:u.id},...u.qs.map(q=>({k:'q',id:q.id}))],res:{},extra:true});
+  if(!state.started.includes(uid)&&u.rot!==false)state.started.push(uid);
   save();go('today');
 }
 function renderStats(){
-  const all=Object.values(state.q),att=all.reduce((a,r)=>a+r[2]+r[3],0),ok=all.reduce((a,r)=>a+r[2],0),days=Object.values(state.days).filter(d=>d.n).length;
+  const all=Object.values(state.q),att=all.reduce((a,r)=>a+r[2]+r[3],0),ok=all.reduce((a,r)=>a+r[2],0),days=Object.keys(state.days).filter(dayDone).length;
   const st=streak();
   $('statHead').textContent=att?`${Math.round(ok/att*100)}% right across ${att} answers`:'Your stats start with today\'s first question';
-  $('bigStats').innerHTML=[[st,'day streak'],[Math.max(state.best||0,st),'best streak'],[days,'days practised'],[att,'questions answered'],[`${Object.keys(state.q).length}/${Object.keys(Q).length}`,'questions seen']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('bigStats').innerHTML=[[st,'day streak'],[Math.max(state.best||0,st),'best streak'],[days,'days practised'],[att,'questions answered'],[`${Object.keys(state.q).filter(k=>Q[k]).length}/${Object.keys(Q).length}`,'questions seen'],[state.w.length,'writing sessions']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   const n=dnum(today()),dow=new Date().getDay(),start=n-dow-63;
   $('calHead').innerHTML=['S','M','T','W','T','F','S'].map(d=>`<em>${d}</em>`).join('');
-  let c='';for(let i=start;i<start+70;i++){const k=kfrom(i),d=state.days[k];c+=`<i class="${i>n?'fut':d&&d.full?'l2':d&&d.n?'l1':''}" title="${k}${d?': '+d.n+' answered':''}"></i>`}
+  let c='';for(let i=start;i<start+70;i++){const k=kfrom(i),d=state.days[k];c+=`<i class="${i>n?'fut':d&&d.full?'l2':dayDone(k)?'l1':''}" title="${k}${d?': '+(d.n||0)+' answered'+(d.w?', '+d.w+' writing':''):''}"></i>`}
   $('cal').innerHTML=c;
   $('nmtNote').textContent='A single missed day doesn\'t break your streak. Two in a row does. Never miss twice.';
-  const bar=(lab,pct,n,col)=>`<div class="r"><span>${esc(lab)}</span><span class="t"><i style="width:${pct}%;background:${col}"></i></span><span class="n">${n?pct+'%':'–'}</span></div>`;
-  $('accSubj').innerHTML=['bio','chem','phys'].map(s=>{let a=0,o=0;BANK.topics.filter(t=>t.s===s).forEach(t=>{const x=topicStats(t.code);a+=x.att;o+=x.ok});return bar(SUBJ[s],a?Math.round(o/a*100):0,a,`var(--${s})`)}).join('');
-  const rows=BANK.topics.map(t=>({t,x:topicStats(t.code)})).filter(r=>r.x.att).sort((a,b)=>a.x.ok/a.x.att-b.x.ok/b.x.att);
+  const bar=(lab,pct,n,col,txt)=>`<div class="r"><span>${esc(lab)}</span><span class="t"><i style="width:${pct}%;background:${col}"></i></span><span class="n">${txt!=null?txt:n?pct+'%':'–'}</span></div>`;
+  $('accSubj').innerHTML=['bio','chem','phys','s1'].map(s=>{let a=0,o=0;Object.values(TOP).filter(t=>t.s===s).forEach(t=>{const x=topicStats(t.code);a+=x.att;o+=x.ok});return bar(SUBJ[s],a?Math.round(o/a*100):0,a,`var(--${s})`)}).join('');
+  const rows=Object.values(TOP).map(t=>({t,x:topicStats(t.code)})).filter(r=>r.x.att).sort((a,b)=>a.x.ok/a.x.att-b.x.ok/b.x.att);
   $('accTopic').innerHTML=rows.length?rows.map(r=>bar(r.t.name,Math.round(r.x.ok/r.x.att*100),r.x.att,`var(--${r.t.s})`)).join(''):'<p class="note">Nothing yet.</p>';
+  const W=state.w,cnt=m=>W.filter(e=>e.mode===m).length,maxc=Math.max(1,cnt('p5'),cnt('p10'),cnt('full')),wordsAll=W.filter(e=>e.mode==='full').reduce((a,e)=>a+e.words,0);
+  const ck=W.length?Math.round(W.reduce((a,e)=>a+e.checks/e.of,0)/W.length*100):0;
+  $('wStats').innerHTML=[['5-minute plans',cnt('p5')],['10-minute plans',cnt('p10')],['Full pieces',cnt('full')]].map(([l,v])=>bar(l,Math.round(v/maxc*100),v,'var(--s2)',String(v))).join('')+bar('Checks ticked',ck,W.length,'var(--s2)')+`<p class="note" style="margin:4px 0 0">${wordsAll} words written in full pieces.</p>`;
+  $('wLog').innerHTML=W.slice(-6).reverse().map(wBtn).join('');bindW($('wLog'));
 }
+function renderToday(){renderModes();renderPlay();renderSide();renderWeek();renderFacts()}
 function go(v,focus){
+  if(v!=='today')stopTick();
   view=v;window.scrollTo(0,0);
   ['today','learn','stats'].forEach(x=>{$('v-'+x).hidden=x!==v;$('tab-'+x).setAttribute('aria-selected',x===v)});
-  if(v==='today'){renderPlay();renderTable();renderWeek()}
-  if(v==='learn'){const sub=focus?TOP[focus].s:(document.querySelector('#subjTabs [aria-pressed=true]')||{}).dataset?.s||'bio';renderLearn(sub,focus)}
+  if(v==='today')renderToday();
+  if(v==='learn'){const sub=focus&&TOP[focus]?TOP[focus].s:learnSub;renderLearn(sub,focus)}
   if(v==='stats')renderStats();
   try{if(location.hash!=='#'+v&&!(v==='today'&&!location.hash))history.replaceState(null,'','#'+v)}catch(e){}
 }
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
-
 function renderAll(){$('streakN').textContent=streak();$('cue').value=state.cue;go(['learn','stats'].includes(location.hash.slice(1))?location.hash.slice(1):'today')}
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -429,17 +679,18 @@ document.querySelectorAll('#subjTabs button').forEach(b=>b.onclick=()=>renderLea
 $('cue').addEventListener('change',e=>{state.cue=e.target.value.trim()||'finish Hack Chinese';state.cueAt=Date.now();save();toast('Cue saved')});
 $('resetBtn').onclick=()=>{$('resetBox').hidden=false};
 $('resetNo').onclick=()=>{$('resetBox').hidden=true};
-$('resetYes').onclick=()=>{state=blank();save();$('resetBox').hidden=true;renderAll();toast('Progress cleared')};
+$('resetYes').onclick=()=>{state=blank();clearDraft();save();$('resetBox').hidden=true;renderAll();toast('Progress cleared')};
+$('dlgClose').onclick=()=>{const d=$('dlg');if(d.close)d.close();else d.removeAttribute('open')};
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['today','learn','stats'].includes(v)&&v!==view)go(v)});
 
 async function boot(){
   state=loadLocal();
-  try{
-    const res=await fetch('bank.json');
-    BANK=await res.json();
-  }catch(e){$('play').innerHTML='<p>The question bank didn\'t load. Try reloading the page.</p>';return}
+  try{BANK=await (await fetch('bank.json')).json()}catch(e){$('play').innerHTML='<p>The question bank didn\'t load. Try reloading the page.</p>';return}
+  try{B1=await (await fetch('s1.json')).json()}catch(e){B1=null}
   BANK.topics.forEach(t=>TOP[t.code]=t);
-  BANK.units.forEach(u=>{UNIT[u.id]=u;u.qs.forEach(q=>{q.u=u.id;q.t=u.t;Q[q.id]=q})});
+  BANK.units.forEach(u=>{u.sec='s3';UNIT[u.id]=u;u.qs.forEach(q=>{q.u=u.id;q.t=u.t;q.sec='s3';Q[q.id]=q})});
+  if(B1){B1.topics.forEach(t=>TOP[t.code]=t);B1.units.forEach(u=>{u.sec='s1';UNIT[u.id]=u;u.qs.forEach(q=>{q.u=u.id;q.t=u.t;q.sec='s1';Q[q.id]=q})});SETS=B1.sets}
+  if(!B1&&state.mode!=='s3')state.mode='s3';
   renderAll();
 }
 boot();
